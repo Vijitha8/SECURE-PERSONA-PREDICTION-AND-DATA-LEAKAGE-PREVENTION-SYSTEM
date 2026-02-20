@@ -1,0 +1,74 @@
+{% extends 'base.html'%}
+    {% block content%}
+    {% if messages %}
+        {% for message in messages %}
+         {% if message.tags %}  <script>alert("{{ message }}")</script> {% endif %}
+
+        {% endfor %}
+
+    {% endif %}
+
+<div style="background: url('/media/bg1.jpg'); background-repeat:no-repeat;background-size:cover; color: white; height:600px; width: 100;">
+ 
+
+
+
+	
+</div>
+<br>
+
+    {% endblock%}
+
+
+    /*// (A) LOAD ENCRYPT LIBRARY
+//const CryptoJS = require("crypto-js");
+
+// (B) SECRET KEY
+var key = "ASECRET";
+var message = "Priya"
+// (C) ENCRYPT
+var cipher = CryptoJS.AES.encrypt(message, key);
+cipher = cipher.toString();
+console.log(cipher);
+
+// (D) DECRYPT
+var decipher = CryptoJS.AES.decrypt(cipher, key);
+decipher = decipher.toString(CryptoJS.enc.Utf8);
+console.log(decipher);
+
+//JS RANDOM IV ENCRYPTION CBC
+var iv = CryptoJS.enc.Hex.parse("101112131415161718191a1b1c1d1e1f");
+var encrypted = CryptoJS.AES.encrypt(message, key, { iv: iv, mode: CryptoJS.mode.CBC});
+encrypted =encrypted.toString();
+console.log('encrypted',encrypted );
+//alert(encrypted)
+
+//JS ENCRYPTION ECB
+var encrypted = CryptoJS.AES.encrypt(message, key, {mode: CryptoJS.mode.ECB});
+encrypted =encrypted.toString();
+console.log('encrypted',encrypted );
+//alert(encrypted)
+
+
+
+<!--script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+<script>
+//JS FIX IV ENCRYPTION CBC
+var message = 'I love Python';
+var key ='AAAAAAAAAAAAAAAA'//key used in Python
+key = CryptoJS.enc.Utf8.parse(key);
+var iv = CryptoJS.enc.Utf8.parse('BBBBBBBBBBBBBBBB')
+var encrypted = CryptoJS.AES.encrypt(message, key, { iv: iv, mode: CryptoJS.mode.CBC}).toString();
+console.log(encrypted);
+encrypted =encrypted.toString();
+console.log('encrypted',encrypted );
+//alert(encrypted)
+
+
+</script>
+</script>
+
+
+
+
+*/

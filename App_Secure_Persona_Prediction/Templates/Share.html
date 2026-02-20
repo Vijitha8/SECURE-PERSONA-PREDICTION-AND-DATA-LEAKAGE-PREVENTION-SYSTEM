@@ -1,0 +1,55 @@
+{% extends 'base.html'%}
+{% block content%}
+{% load static %}
+    {% if messages %}
+        {% for message in messages %}
+         {% if message.tags %}  <script>alert("{{ message }}")</script> {% endif %}
+
+        {% endfor %}
+
+{% endif %}
+<div style="background-repeat:no-repeat;background-size:cover; background-color:lavenderblush;height:521px;">
+  <div class="container"style="background:transparent;width:50%;" >
+    <div class="row">
+    <div class="col-md-12">
+      <div class = "col-md-6">
+        <img class="card-img-top "src="/media/share.jpg" name="images" alt="Card image" style="height:400px;width:100%;">
+      </div>
+      <div class = "col-md-6">
+        <br>
+        <br>
+        <h3 align="center"><u>Share File</u></h3>
+        <br>
+        <form class="form-horizontal" action="{% url 'detect'%}" method="POST" id="Regform" name = "Regform" enctype="multipart/form-data">
+          {% csrf_token %}
+          {% for d in myObjects %}
+          <input type = "text" hidden= "" id = Did name = Did value =" {{d.id}}"> 
+          {% endfor %}
+          <div class="form-label-group">
+            <label style="color:black;"  for="validationTooltip01">Username</label>
+            <input type="text" class="form-control" name="firstname" id="firstname"  placeholder="First Name">
+          </div>
+          <br>
+          <div class="form-label-group">
+            <label style="color:black;"  for="validationTooltip01">Email ID</label>
+            <input type="email" class="form-control" name="email" id="email"  placeholder="">
+            <br>
+          </div>
+          <div class="form-label-group">
+            <label style="color:black;"  for="validationTooltip01">File</label>
+            {% for d in myObjects %}
+            <input type="text" class="form-control" name="file" id="file" value ="{{d.files}}">{% endfor %}
+            <br>
+          </div>
+          <center>
+            <div class="col-md-12">
+              <input type="submit" class="btn btn-primary" value = "Share">
+              <input type="reset" class="btn btn-primary" value = "Reset">
+            </div>
+          </center>
+        </form>
+      </div>
+  </div>
+</div>
+</div>
+{% endblock %}

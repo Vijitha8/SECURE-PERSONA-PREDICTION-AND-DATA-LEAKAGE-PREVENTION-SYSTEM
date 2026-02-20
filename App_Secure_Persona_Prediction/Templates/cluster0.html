@@ -1,0 +1,144 @@
+{% extends 'base.html'%}
+    {% block content%}
+    {% if messages %}
+        {% for message in messages %}
+         {% if message.tags %}  <script>alert("{{ message }}")</script> {% endif %}
+
+        {% endfor %}
+
+    {% endif %}
+
+<div style="background: url('/media/.png'); background-repeat:no-repeat;background-size:cover; color: white; height:700px; width: 100;">
+    
+
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<style>
+    .box{
+        color: white;
+        padding: 20px;
+        display: none;
+        margin-top: 20px;
+    }
+    .Yes{ background: none; }
+    .green{ background: #228B22; }
+    .blue{ background: #0000ff; }
+</style>
+
+<div class="container"style="background:transparent;width:50%;" >
+<script>
+
+
+$(document).ready(function(){
+    $('input[type="radio"]').click(function(){
+        var inputValue = $(this).attr("value");
+        var targetBox = $("." + inputValue);
+        $(".box").not(targetBox).hide();
+        $(targetBox).show();
+    });
+});
+
+function getSelectValue(user1){
+
+    if (user1!="")
+    {
+         $("#user2 option[value='"+user1+"']").hide();
+         $("#user2 option[value!='"+user1+"']").show();
+    }
+}
+
+</script>
+
+  <div class="row">
+    <div class="col-md-12">
+    <div class="row">
+   
+            <br>
+            <br>
+             <h3 style="color:blue;padding-left: 10px;padding-top: 10px;">CLUSTER 0</h3><br>
+ <ul type="disc">
+    <li style="color:black;">High average annual income, low spending.</li>
+    <li style="color:black;">Mean age is around 40 and gender is predominantly male.</li>
+</ul><br>
+     <br>
+
+<h4 style="color:blue;padding-left: 10px;padding-top: 10px;">Persona:The frugal spender</h4>
+<p style="color:black;padding-left: 10px;">
+    This persona comprises of middle aged individuals who are very careful with money.<br>
+
+Despite having the highest average income compared to individuals in all other clusters, they spend the least.<br>
+
+This might be because they have financial responsibilities - like saving up for their kid's higher education.<br>
+</p>
+        </div>
+        <div class="col-md-12">
+
+
+
+    <br>
+    <br>
+    
+     <h3 align="center" style="color:blue"><u>Send Data</u></h3>
+    <br>
+    <form class="form-signin" action="/Give_Recommendations/" method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <input type="text" name="Cluster" id="Cluster" value="0" hidden>
+                <div class="form-label-group">
+                    <label for="inputPassword" style="color:blue;font-size:large;">Usernames</label>
+                    <select class="form-control bg-dark text-white"  id="user" name="user">
+                        <option class="bg-dark text-white text-justify" value="All Products">All Users</option>
+                        {% for data in receivers %}
+                        <option style="text-transform: capitalize;" value="{{data.Full_name}}">{{data.Full_name}}</option>    
+                        {% endfor %}
+                    </select>
+                </div>
+              <br>
+              <div class="form-label-group">
+                <label for="inputPassword" style="color:blue;font-size:large;">File Upload</label>
+                <input type="file" id="Upload" name="Upload" style="color:blue;font-size:large;" >
+                <br>
+              </div><br><br>
+               <div class="form-label-group">
+                <label for="inputPassword" style="color:blue;font-size:large;">Confidential Data</label><br>
+                <input type="radio" name="colorRadio" value="Yes">
+                <label for="Yes" style="color:blue;font-size:large;">Yes</label>
+                <input type="radio" name="colorRadio" value="No" >
+                <label for="No" style="color:blue;font-size:large;">No</label><br>
+                <br>
+              </div>
+             
+             <div class="Yes box">
+            <div class="form-label-group">
+                <label for="inputPassword" style="color:blue;font-size:large;">Select Viewers</label>
+                    <select class="form-control bg-dark text-white"  id="user1" name="user1" onchange="getSelectValue(this.value)";>
+                        <option class="bg-dark text-white text-justify" value="">Select First Allowed Viewer</option>
+                        {% for data in receivers %}
+                        <option style="text-transform: capitalize;" value="{{data.Full_name}}">{{data.Full_name}}</option>    
+                        {% endfor %}
+                    </select><br>
+                   
+                    <select class="form-control bg-dark text-white"  id="user2" name="user2" onchange="getSelectValue(this.value)";>
+                        <option class="bg-dark text-white text-justify" value="">Select Second Allowed Viewer</option>
+                        {% for data in receivers %}
+                        <option style="text-transform: capitalize;" value="{{data.Full_name}}">{{data.Full_name}}</option>    
+                        {% endfor %}
+                    </select>
+                </div>
+               </div>
+              <center>
+              <button class="btn btn-primary " type="submit">SEND</button>
+              </center>
+              <hr class="my-4">
+             
+            </form>
+
+    </div>
+               
+    </div>
+  </div>
+</div>
+
+	
+</div>
+<br>
+
+    {% endblock%}

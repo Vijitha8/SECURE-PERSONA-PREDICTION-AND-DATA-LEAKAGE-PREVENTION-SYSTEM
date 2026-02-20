@@ -1,0 +1,145 @@
+{% extends 'base.html'%}
+    {% block content%}
+    {% if messages %}
+        {% for message in messages %}
+         {% if message.tags %}  <script>alert("{{ message }}")</script> {% endif %}
+
+        {% endfor %}
+
+    {% endif %}
+ 
+<style>
+    .box {
+  background-color: rgba(0, 128, 128, 0.3);
+  border-radius: 5px;
+  font-family: sans-serif;
+  
+  line-height: 1;
+ -webkit-backdrop-filter: blur(0px);
+  backdrop-filter: blur(0px);
+  max-width: 950%;
+  max-height: 950%;
+  padding: 20px 40px;
+   opacity: 2;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  background-image: url("/media/bg1.jpg"), linear-gradient(rgb(219, 166, 166), rgb(0, 0, 172));
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  /*-webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);*/
+}
+
+/*.container {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+}*/
+</style>
+
+<br>
+<div class="container" style="width:90%; padding-left: 700px;" >
+  <div class="box">
+    <form method="POST" action="//" enctype="multipart/form-data"> 
+    {%csrf_token%}
+    <h3 style="text-align:center;color:purple;">Cluster Prediction !</h3>
+<br>
+    <div class="mb-3 row">
+    <label for="staticEmail" class="col-sm-4 col-form-label" style="color:white">Age</label>
+    <div class="col-sm-12">
+      <input type="number"  class="form-control" id="Age" name ="Age" >
+    </div>
+  </div>
+  <br>
+  <div class="mb-3 row">
+    <label for="inputPassword" class="col-sm-4 col-form-label" style="color:white">Gender</label>
+    <div class="col-sm-12">
+      <input type="radio" name="gender" id="gender" value="0" style="font:white;">&nbsp;&nbsp;&nbsp;&nbsp;<label for="inputPassword" class="col-sm-4 col-form-label" style="color:white">Male</label> &nbsp;&nbsp;&nbsp;&nbsp;
+      <input type="radio" name="gender"  id="gender" value="1" style="color:white;">&nbsp;&nbsp;&nbsp;&nbsp;<label for="inputPassword" class="col-sm-4 col-form-label" style="color:white">Female</label> &nbsp;&nbsp;&nbsp;&nbsp;
+
+    </div>
+  </div>
+   <br>
+    <div class="mb-3 row">
+    <label for="staticEmail" class="col-sm-4 col-form-label" style="color:white">Annual Income</label>
+    <div class="col-sm-12">
+      <input type="number"  class="form-control" id="Income" name="Income" >
+    </div>
+  </div> <br>
+  <div class="mb-3 row">
+    <label for="inputPassword" class="col-sm-4 col-form-label" style="color:white">Spending Score</label>
+    <div class="col-sm-12">
+      <input type="number" class="form-control" id="Score" name="Score">
+    </div>
+  </div>
+ <br>
+   
+   <br>    
+ <center><input type="button" class="btn btn-outline-light" value="Predict" onclick="Predict()"></center>
+</form>
+  </div>
+
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+<script type="text/javascript" src="https://code.jquery.com/jquery-1.7.1.min.js"></script>
+<script>
+//var message = 'I love Python';
+var key ='AAAAAAAAAAAAAAAA'//key used in Python
+key = CryptoJS.enc.Utf8.parse(key);
+var iv = CryptoJS.enc.Utf8.parse('BBBBBBBBBBBBBBBB')
+//var encrypted = CryptoJS.AES.encrypt(message, key, { iv: iv, mode: CryptoJS.mode.CBC}).toString();
+//console.log(encrypted);
+//encrypted =encrypted.toString();
+//console.log('encrypted',encrypted );
+
+function Predict(){
+  var Age = $('#Age').val();
+  var Age1 = CryptoJS.AES.encrypt(Age, key, { iv: iv, mode: CryptoJS.mode.CBC}).toString();
+  console.log(Age1);
+  var gender = $('#gender').val();
+  var gender1 = CryptoJS.AES.encrypt(gender, key, { iv: iv, mode: CryptoJS.mode.CBC}).toString();
+  console.log(gender1);
+  var Income = $('#Income').val();
+  var Income1 = CryptoJS.AES.encrypt(Income, key, { iv: iv, mode: CryptoJS.mode.CBC}).toString();
+  console.log(Income1);
+  var Score = $('#Score').val();
+  var Score1 = CryptoJS.AES.encrypt(Score, key, { iv: iv, mode: CryptoJS.mode.CBC}).toString();
+  console.log(Score1);
+
+  $.ajax({
+    type: "POST",
+    url: '{% url 'Prediction' %}',
+    data: {
+      'Age1' : Age1,
+      'gender1' : gender1,
+      'Income1' : Income1,
+      'Score1' : Score1,
+
+      'csrfmiddlewaretoken': '{{ csrf_token }}',
+    },
+    success: function (data) {
+      console.log('success');
+       window.location.href = "../View_Persona/";
+    }
+
+
+
+
+
+    })
+
+}
+  
+
+</script>
+    {% endblock%}
